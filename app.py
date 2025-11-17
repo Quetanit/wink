@@ -1,6 +1,6 @@
 import streamlit as st
 import pandas as pd
-import docx2txt
+from docx import Document
 import fitz
 from io import BytesIO
 import spacy
@@ -53,7 +53,10 @@ def extract_text_from_pdf(file):
 def extract_text_from_docx(file_bytes):
     try:
         file_buffer = BytesIO(file_bytes)
-        text = docx2txt.process(file_buffer)
+        doc = Document(file_buffer)
+        text = ""
+        for paragraph in doc.paragraphs:
+            text += paragraph.text + "\n"
         return text
     except Exception as e:
         st.error(f"Ошибка при чтении DOCX: {e}")
